@@ -188,6 +188,31 @@
         "일상",
         "패턴"
       ]
+    },
+    {
+      "id": "im-craving-protein-so-im-having-chicken-breast",
+      "english": "I'm craving protein, so I'm having chicken breast.",
+      "korean": "단백질 당겨서 닭가슴살 먹을 거야.",
+      "notes": "craving 뒤에 for/my를 붙이지 않기. I'm의 'm을 빠뜨리지 않기",
+      "added": "2026-11-30",
+      "level": 2,
+      "tags": [
+        "음식",
+        "다이어트"
+      ]
+    },
+    {
+      "id": "right-now-im-craving-oily-food-but-im-having-chicken-breast-because-im-working",
+      "english": "Right now I'm craving oily food, but I'm having chicken breast because I'm working out.",
+      "korean": "지금 기름진 음식이 당기는데, 운동 중이라 닭가슴살 먹을 거야.",
+      "notes": "Right now(지금), because(때문에)로 살을 붙인 문장. I'm의 'm을 빠뜨리지 않기",
+      "added": "2026-11-30",
+      "level": 3,
+      "tags": [
+        "음식",
+        "운동",
+        "패턴"
+      ]
     }
   ]
 }
