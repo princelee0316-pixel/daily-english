@@ -1,8 +1,12 @@
-// Pure study rules: blanks, scoring, weighting, and saved progress.
+// Pure study rules: blanks, scoring, spaced repetition, and saved progress.
 // No DOM here, so the daily behavior can be tested without a browser.
 
 export const PROGRESS_KEY = "maeil-english-progress-v1";
 export const PASS_SCORE = 80;
+export const INTERVALS = [1, 3, 7, 16, 35];
+export const NEW_PER_DAY = 10;
+export const SESSION_LIMIT = 25;
+const INTERVAL_GROWTH = 2.2;
 
 const FALLBACK_WORDS = [
   "today",
@@ -207,33 +211,138 @@ export function addedLabel(isoDate, today = new Date()) {
 }
 
 export function emptyStats() {
-  return { seen: 0, correct: 0, missed: 0 };
+  return { seen: 0, correct: 0, missed: 0, interval: 0, reps: 0, due: "", firstSeen: "" };
 }
 
-export function expressionWeight(expr, progress, today = new Date()) {
-  const stats = progress?.[expr.id] || emptyStats();
-  const age = daysBetween(expr.added, today);
-  let weight = 1;
-  if (age <= 1) weight += 5;
-  else if (age <= 6) weight += 3;
-  else if (age <= 13) weight += 1;
-  if (!stats.seen) weight += 2;
-  weight += (stats.missed || 0) * 3;
-  if (stats.seen > 0 && stats.missed > stats.correct) weight += 2;
-  return weight;
+export function isoDate(date = new Date()) {
+  const value = date instanceof Date ? date : new Date(date);
+  const year = value.getFullYear();
+  const month = String(value.getMonth() + 1).padStart(2, "0");
+  const day = String(value.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
-// Weighted random order. A higher weight tends to land earlier,
-// but every expression still appears once per deck.
-export function weightedShuffle(items, weightOf, rng = Math.random) {
-  return items
-    .map((item) => {
-      const weight = Math.max(Number(weightOf(item)) || 0, 0.01);
-      const roll = Math.max(rng(), 1e-9);
-      return { item, key: Math.log(roll) / weight };
-    })
-    .sort((a, b) => b.key - a.key)
-    .map((row) => row.item);
+export function addDays(iso, days) {
+  const [year, month, day] = String(iso).split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  date.setDate(date.getDate() + days);
+  return isoDate(date);
+}
+
+function validIso(value) {
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : "";
+}
+
+function intervalFromHistory(stats) {
+  if ((stats.missed || 0) > (stats.correct || 0)) return 1;
+  const steps = Math.min(stats.correct || 0, INTERVALS.length);
+  if (steps <= 0) return 1;
+  return INTERVALS[steps - 1];
+}
+
+export function growInterval(current) {
+  const interval = cleanCount(current);
+  for (const step of INTERVALS) {
+    if (step > interval) return step;
+  }
+  return Math.max(INTERVALS[INTERVALS.length - 1], Math.round((interval || 1) * INTERVAL_GROWTH));
+}
+
+// Old saves only have seen, correct, and missed. Graded cards become due today
+// so the new schedule can take over. Ungraded or unknown cards stay new.
+export function normalizeStats(stats, today = new Date()) {
+  const seen = cleanCount(stats?.seen);
+  const correct = cleanCount(stats?.correct);
+  const missed = cleanCount(stats?.missed);
+  let interval = cleanCount(stats?.interval);
+  let reps = cleanCount(stats?.reps);
+  let due = validIso(stats?.due);
+  const firstSeen = validIso(stats?.firstSeen);
+  const graded = correct + missed > 0;
+  if (!due && graded) {
+    interval = interval || intervalFromHistory({ correct, missed });
+    if (!reps && correct > 0 && missed <= correct) reps = 1;
+    due = isoDate(today);
+  }
+  if (due && !interval) interval = 1;
+  return { seen, correct, missed, interval, reps, due, firstSeen };
+}
+
+export function scheduleReview(stats, outcome, today = new Date()) {
+  const prev = normalizeStats(stats, today);
+  const todayIso = isoDate(today);
+  if (outcome !== "correct" && outcome !== "missed") {
+    return { ...prev, seen: prev.seen + 1 };
+  }
+  const correct = outcome === "correct";
+  const interval = correct ? growInterval(prev.interval) : 1;
+  return {
+    seen: prev.seen + 1,
+    correct: prev.correct + (correct ? 1 : 0),
+    missed: prev.missed + (outcome === "missed" ? 1 : 0),
+    interval,
+    reps: correct ? prev.reps + 1 : 0,
+    due: addDays(todayIso, interval),
+    firstSeen: prev.firstSeen || todayIso,
+  };
+}
+
+export function matchesFilter(expr, level, tag) {
+  const wanted = Number(level) || 0;
+  if (wanted && Number(expr?.level) !== wanted) return false;
+  if (tag && !(Array.isArray(expr?.tags) && expr.tags.includes(tag))) return false;
+  return true;
+}
+
+function shuffled(items, rng) {
+  return shuffleInPlace(items.slice(), rng);
+}
+
+// Due reviews come first, then a daily cap of cards that have never been graded.
+// The queue is shuffled and each card gets a quiz type unless one was requested.
+export function buildSession(expressions, progress, options = {}) {
+  const today = options.today || new Date();
+  const todayIso = isoDate(today);
+  const rng = options.rng || Math.random;
+  const limit = cleanCount(options.limit) || SESSION_LIMIT;
+  const newPerDay = options.newPerDay == null ? NEW_PER_DAY : Math.max(0, Math.floor(Number(options.newPerDay) || 0));
+  const level = options.level || 0;
+  const tag = options.tag || "";
+  const pool = (expressions || []).filter((expr) => expr && expr.id && matchesFilter(expr, level, tag));
+  const due = [];
+  const fresh = [];
+  let learned = 0;
+  for (const expr of pool) {
+    const stats = normalizeStats(progress?.[expr.id], today);
+    if (stats.reps >= 1) learned += 1;
+    if (!stats.due) fresh.push(expr);
+    else if (stats.due <= todayIso) due.push(expr);
+  }
+  let introducedToday = 0;
+  for (const stats of Object.values(progress || {})) {
+    if (validIso(stats?.firstSeen) === todayIso) introducedToday += 1;
+  }
+  const newSlots = Math.max(0, newPerDay - introducedToday);
+  const pickedDue = shuffled(due, rng).slice(0, limit);
+  const room = Math.max(0, limit - pickedDue.length);
+  const pickedNew = shuffled(fresh, rng).slice(0, Math.min(newSlots, room));
+  const dueIds = new Set(pickedDue.map((expr) => expr.id));
+  const cards = shuffled(pickedDue.concat(pickedNew), rng).map((expr) => ({
+    id: expr.id,
+    expr,
+    kind: dueIds.has(expr.id) ? "due" : "new",
+    mode: options.mode || pickMixedMode(options.online !== false, rng),
+  }));
+  return {
+    cards,
+    dueCount: due.length,
+    newCount: fresh.length,
+    learnedCount: learned,
+    total: pool.length,
+    takenDue: pickedDue.length,
+    takenNew: pickedNew.length,
+    sessionCount: cards.length,
+  };
 }
 
 export function pickMixedMode(online, rng = Math.random) {
@@ -254,11 +363,8 @@ export function loadProgress(storage = globalThis.localStorage) {
     if (!data || typeof data !== "object" || Array.isArray(data)) return {};
     const progress = {};
     for (const [id, stats] of Object.entries(data)) {
-      progress[id] = {
-        seen: cleanCount(stats?.seen),
-        correct: cleanCount(stats?.correct),
-        missed: cleanCount(stats?.missed),
-      };
+      if (!id) continue;
+      progress[id] = normalizeStats(stats);
     }
     return progress;
   } catch {
@@ -275,11 +381,7 @@ export function recordAttempt(progress, id, outcome, storage = globalThis.localS
   const prev = progress?.[id] || emptyStats();
   const next = {
     ...progress,
-    [id]: {
-      seen: prev.seen + 1,
-      correct: prev.correct + (outcome === "correct" ? 1 : 0),
-      missed: prev.missed + (outcome === "missed" ? 1 : 0),
-    },
+    [id]: scheduleReview(prev, outcome),
   };
   saveProgress(next, storage);
   return next;

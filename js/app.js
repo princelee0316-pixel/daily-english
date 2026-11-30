@@ -1,23 +1,22 @@
 import {
+  NEW_PER_DAY,
   PASS_SCORE,
   addedLabel,
   answersMatch,
   blankCountFor,
   buildChoices,
+  buildSession,
   comparePronunciation,
-  daysBetween,
   emptyStats,
   escapeHtml,
-  expressionWeight,
   gradeBlanks,
+  isoDate,
   loadProgress,
   pickBlankIndexes,
-  pickMixedMode,
   recordAttempt,
   saveProgress,
   sentenceParts,
   tokenize,
-  weightedShuffle,
   wordAt,
 } from "./logic.js";
 
@@ -58,6 +57,8 @@ const state = {
   practice: null,
   rate: "1",
   filter: "all",
+  levelFilter: 0,
+  tagFilter: "",
   banner: "",
   recorder: null,
   stream: null,
@@ -97,25 +98,23 @@ function statsFor(id) {
   return state.progress[id] || emptyStats();
 }
 
-function freshItem(expr, mode) {
-  return { expr, mode, built: false, phase: "ask", marked: false, outcome: null };
+function freshItem(expr, mode, kind) {
+  return { expr, mode, kind: kind || "new", built: false, phase: "ask", marked: false, outcome: null };
 }
 
-function startDeck(mode) {
-  const queue = weightedShuffle(state.expressions, (expr) => expressionWeight(expr, state.progress))
-    .map((expr) => freshItem(expr, mode));
-  state.practice = { queue, index: 0, done: false, mixed: false };
-}
-
-function startToday() {
-  const ordered = weightedShuffle(state.expressions, (expr) => expressionWeight(expr, state.progress));
-  const count = Math.min(8, ordered.length);
-  const online = navigator.onLine;
+function startSession(mode) {
+  const session = buildSession(state.expressions, state.progress, {
+    mode: mode || null,
+    online: navigator.onLine,
+    level: state.levelFilter || 0,
+    tag: state.tagFilter || "",
+  });
   state.practice = {
-    queue: ordered.slice(0, count).map((expr) => freshItem(expr, pickMixedMode(online))),
+    queue: session.cards.map((card) => freshItem(card.expr, card.mode, card.kind)),
     index: 0,
     done: false,
-    mixed: true,
+    mixed: !mode,
+    summary: session,
   };
 }
 
@@ -216,8 +215,8 @@ function openView(view, { fromHash = false, force = false } = {}) {
     render();
     return;
   }
-  if (view === "today") startToday();
-  else if (PRACTICE.has(view)) startDeck(view);
+  if (view === "today") startSession(null);
+  else if (PRACTICE.has(view)) startSession(view);
   else state.practice = null;
   render();
 }
@@ -280,26 +279,62 @@ function totals() {
   return sum;
 }
 
+function homeSummary() {
+  return buildSession(state.expressions, state.progress, {
+    online: navigator.onLine,
+    level: state.levelFilter || 0,
+    tag: state.tagFilter || "",
+    rng: () => 0.5,
+  });
+}
+
+function levelsInData() {
+  const levels = new Set();
+  for (const expr of state.expressions) {
+    const level = Number(expr.level);
+    if (level >= 1 && level <= 5) levels.add(level);
+  }
+  return [...levels].sort((a, b) => a - b);
+}
+
+function tagsInData() {
+  const tags = [];
+  for (const expr of state.expressions) {
+    for (const tag of expr.tags || []) {
+      if (tag && !tags.includes(tag)) tags.push(tag);
+    }
+  }
+  return tags;
+}
+
 function homeHtml() {
+  const summary = homeSummary();
   const sum = totals();
-  const pct = sum.total ? Math.round((sum.practiced / sum.total) * 100) : 0;
+  const pct = summary.total ? Math.round((summary.learnedCount / summary.total) * 100) : 0;
   const missed = state.expressions
     .map((expr) => ({ expr, stats: statsFor(expr.id) }))
     .filter((row) => row.stats.missed > 0)
     .sort((a, b) => b.stats.missed - a.stats.missed)
     .slice(0, 3);
   const standalone = window.matchMedia("(display-mode: standalone)").matches;
+  const focused = Boolean(state.levelFilter || state.tagFilter);
   return `
     <section data-screen="home">
       <div class="hero">
-        <div class="ring" style="--pct:${pct}"><div><strong>${sum.practiced}</strong><span>/ ${sum.total}</span></div></div>
+        <div class="ring" style="--pct:${pct}"><div><strong>${summary.learnedCount}</strong><span>/ ${summary.total}</span></div></div>
         <div>
           <h2>${greeting()}</h2>
-          <p class="quiet">일상 회화를 짧게 연습해요. 순서는 들어올 때마다 바뀌고, 최근에 추가했거나 틀렸던 표현이 앞에 와요.</p>
+          <p class="quiet">맞히면 다음 복습이 늦어지고, 틀리면 내일 다시 나와요. 새 표현은 하루에 ${NEW_PER_DAY}개까지예요.</p>
         </div>
       </div>
-      <button type="button" class="primary block" data-goto="today">오늘의 연습 시작</button>
-      <p class="quiet center">듣기, 빈칸, 말하기, 발음을 섞어서 8문제</p>
+      <div class="stat-row home-stats">
+        <div><strong data-count="due">${summary.dueCount}</strong><span>오늘 복습</span></div>
+        <div><strong data-count="new">${summary.newCount}</strong><span>새 표현</span></div>
+        <div><strong data-count="learned">${summary.learnedCount}</strong><span>익힌 표현</span></div>
+      </div>
+      ${filterHtml()}
+      <button type="button" class="primary block" data-action="goto" data-goto="today">오늘의 연습 시작</button>
+      <p class="quiet center">오늘은 복습 ${summary.takenDue}개, 새 표현 ${summary.takenNew}개${focused ? " · 고른 범위만" : ""}</p>
       ${state.skipped ? `<p class="callout">표현 ${state.skipped}개를 읽지 못했어요. data/expressions.json을 확인해 주세요.</p>` : ""}
       ${window.isSecureContext ? "" : `<p class="callout">이 주소는 보안 연결이 아니라서 설치, 녹음, 오프라인 저장이 되지 않아요. https 주소로 열어 주세요.</p>`}
       <div class="mode-list">
@@ -322,8 +357,27 @@ function homeHtml() {
     </section>`;
 }
 
+function filterHtml() {
+  const levels = levelsInData();
+  const tags = tagsInData();
+  if (!levels.length && !tags.length) return "";
+  const levelButtons = [`<button type="button" data-action="level" data-level="0" class="${state.levelFilter ? "" : "on"}">전체</button>`]
+    .concat(levels.map((level) => (
+      `<button type="button" data-action="level" data-level="${level}" class="${state.levelFilter === level ? "on" : ""}">${level}</button>`
+    ))).join("");
+  const tagButtons = [`<button type="button" class="chip-btn${state.tagFilter ? "" : " on"}" data-action="tag" data-tag="">전체</button>`]
+    .concat(tags.map((tag) => (
+      `<button type="button" class="chip-btn${state.tagFilter === tag ? " on" : ""}" data-action="tag" data-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`
+    ))).join("");
+  return `
+    <div class="filters">
+      ${levels.length ? `<div class="seg" role="group" aria-label="난이도">${levelButtons}</div>` : ""}
+      ${tags.length ? `<div class="tag-row" role="group" aria-label="태그">${tagButtons}</div>` : ""}
+    </div>`;
+}
+
 function modeLink(view, title, text) {
-  return `<button type="button" class="mode" data-goto="${view}"><strong>${title}</strong><span>${text}</span></button>`;
+  return `<button type="button" class="mode" data-action="goto" data-goto="${view}"><strong>${title}</strong><span>${text}</span></button>`;
 }
 
 function progressHtml() {
@@ -366,16 +420,33 @@ function progressRow(row) {
       <div>
         <p class="row-en" lang="en">${escapeHtml(expr.english)}</p>
         <p class="row-ko">${escapeHtml(expr.korean)}</p>
-        <p class="quiet">본 ${stats.seen} · 맞힘 ${stats.correct} · 놓침 ${stats.missed} · ${escapeHtml(addedLabel(expr.added))}</p>
+        <p class="quiet">본 ${stats.seen} · 맞힘 ${stats.correct} · 놓침 ${stats.missed} · ${escapeHtml(dueLabel(stats))} · ${escapeHtml(addedLabel(expr.added))}</p>
       </div>
       <button type="button" data-action="play-id" data-id="${escapeHtml(expr.id)}" aria-label="${escapeHtml(expr.english)} 듣기">듣기</button>
     </article>`;
 }
 
+function dueLabel(stats) {
+  if (!stats?.due) return "아직 안 배움";
+  const today = isoDate(new Date());
+  if (stats.due <= today) return "오늘 복습";
+  const [year, month, day] = stats.due.split("-");
+  const sameYear = String(new Date().getFullYear()) === year;
+  return sameYear ? `다음 복습 ${Number(month)}월 ${Number(day)}일` : `다음 복습 ${year}년 ${Number(month)}월 ${Number(day)}일`;
+}
+
 function practiceHtml() {
   const deck = state.practice;
-  if (!deck || !deck.queue.length) {
+  if (!deck) {
     return `<section data-screen="error" class="panel"><h2>표현이 없어요</h2><p>data/expressions.json을 확인해 주세요.</p></section>`;
+  }
+  if (!deck.queue.length) {
+    return `
+      <section data-screen="empty" class="panel">
+        <h2>오늘 연습할 표현이 없어요</h2>
+        <p>복습 날이 된 표현과, 아직 안 본 새 표현이 여기에 모여요. 범위를 바꾸거나 내일 다시 열어 주세요.</p>
+        <button type="button" class="primary block" data-action="goto" data-goto="home">홈으로</button>
+      </section>`;
   }
   if (deck.done) return doneHtml(deck);
   const item = deck.queue[deck.index];
@@ -394,14 +465,14 @@ function modeSwitchHtml() {
   if (state.practice?.mixed) return "";
   if (state.view === "choice" || state.view === "type") {
     return `<div class="seg" role="group" aria-label="빈칸 방식">
-      <button type="button" data-goto="choice" class="${state.view === "choice" ? "on" : ""}">고르기</button>
-      <button type="button" data-goto="type" class="${state.view === "type" ? "on" : ""}">직접 입력</button>
+      <button type="button" data-action="goto" data-goto="choice" class="${state.view === "choice" ? "on" : ""}">고르기</button>
+      <button type="button" data-action="goto" data-goto="type" class="${state.view === "type" ? "on" : ""}">직접 입력</button>
     </div>`;
   }
   if (state.view === "speak" || state.view === "pronounce") {
     return `<div class="seg" role="group" aria-label="말하기 방식">
-      <button type="button" data-goto="speak" class="${state.view === "speak" ? "on" : ""}">녹음 비교</button>
-      <button type="button" data-goto="pronounce" class="${state.view === "pronounce" ? "on" : ""}">발음 확인</button>
+      <button type="button" data-action="goto" data-goto="speak" class="${state.view === "speak" ? "on" : ""}">녹음 비교</button>
+      <button type="button" data-action="goto" data-goto="pronounce" class="${state.view === "pronounce" ? "on" : ""}">발음 확인</button>
     </div>`;
   }
   return "";
@@ -440,8 +511,9 @@ function cardHtml(item) {
 function badgeHtml(expr) {
   const stats = statsFor(expr.id);
   const bits = [];
-  const newerThanSomething = state.expressions.some((other) => other.added && expr.added && other.added < expr.added);
-  if (daysBetween(expr.added) <= 1 && newerThanSomething) bits.push(`<span class="chip new">새 표현</span>`);
+  if (Number(expr.level) >= 1 && Number(expr.level) <= 5) bits.push(`<span class="chip">Lv.${Number(expr.level)}</span>`);
+  if (!stats.due) bits.push(`<span class="chip new">새 표현</span>`);
+  else if (stats.due <= isoDate(new Date())) bits.push(`<span class="chip miss">오늘 복습</span>`);
   if (stats.missed > 0) bits.push(`<span class="chip miss">${stats.missed}번 놓침</span>`);
   return `<div class="badges">${bits.join("")}<span class="added">${escapeHtml(addedLabel(expr.added))}</span></div>`;
 }
@@ -486,8 +558,8 @@ function extraHtml(item) {
 function listenExtra(item) {
   if (item.phase === "result") {
     const line = item.outcome === "correct"
-      ? "익숙한 표현으로 기록했어요."
-      : "다시 볼 표현으로 기록했어요. 다음에 더 앞에 나와요.";
+      ? "맞았어요. 다음 복습까지 간격이 늘어났어요."
+      : "아쉬워요. 내일 다시 짧게 복습해요.";
     return `<p class="quiet">${line}</p>`;
   }
   return `
@@ -600,7 +672,7 @@ function doneHtml(deck) {
       <h2>${deck.mixed ? "오늘 연습 끝" : "한 바퀴 끝"}</h2>
       <p>${body}</p>
       <button type="button" class="primary block" data-action="shuffle">한 번 더</button>
-      <button type="button" class="ghost" data-goto="home">홈으로</button>
+      <button type="button" class="ghost" data-action="goto" data-goto="home">홈으로</button>
     </section>`;
 }
 
@@ -869,8 +941,8 @@ function go(delta) {
 function shuffleDeck() {
   cleanupMedia();
   state.banner = "";
-  if (state.view === "today" || state.practice?.mixed) startToday();
-  else startDeck(state.view);
+  if (state.view === "today" || state.practice?.mixed) startSession(null);
+  else startSession(state.view);
   render();
 }
 
@@ -906,9 +978,9 @@ function onClick(event) {
     handleNav(nav);
     return;
   }
-  const button = event.target.closest("[data-action]");
+  const button = event.target.closest("[data-action], [data-goto]");
   if (!button || !document.getElementById("main").contains(button)) return;
-  const action = button.dataset.action;
+  const action = button.dataset.action || (button.dataset.goto ? "goto" : "");
   if (action === "play") playNative(currentItem()?.expr);
   else if (action === "play-id") playNative(state.expressions.find((expr) => expr.id === button.dataset.id));
   else if (action === "play-user") playUser();
@@ -926,6 +998,12 @@ function onClick(event) {
   else if (action === "reset") resetProgress();
   else if (action === "filter") {
     state.filter = button.dataset.filter || "all";
+    render();
+  } else if (action === "level") {
+    state.levelFilter = Number(button.dataset.level) || 0;
+    render();
+  } else if (action === "tag") {
+    state.tagFilter = button.dataset.tag || "";
     render();
   }
 }
@@ -954,6 +1032,8 @@ function signature(list) {
     expr.added,
     expr.example || "",
     expr.notes || "",
+    expr.level || "",
+    (expr.tags || []).join("\n"),
   ]));
 }
 
@@ -1100,6 +1180,8 @@ window.__study = {
   nativeAudio,
   userAudio,
   wordAt,
+  NEW_PER_DAY,
+  buildSession,
 };
 
 boot();

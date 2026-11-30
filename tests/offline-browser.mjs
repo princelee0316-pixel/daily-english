@@ -16,7 +16,7 @@ function assert(condition, message) {
 }
 
 async function ready(page) {
-  await page.waitForFunction(() => window.__study?.state.ready && window.__study.state.expressions.length >= 20);
+  await page.waitForFunction(() => window.__study?.state.ready && window.__study.state.expressions.length >= 16);
   await page.waitForFunction(async () => {
     const reg = await navigator.serviceWorker.getRegistration();
     return Boolean(reg?.active && navigator.serviceWorker.controller);
@@ -51,7 +51,7 @@ const browser = await puppeteer.launch({
 
 try {
   const page = await browser.newPage();
-  await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+  await page.setViewport({ width: 412, height: 915, isMobile: true, hasTouch: true });
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
@@ -84,14 +84,79 @@ try {
     return keys.map((request) => request.url);
   });
   const audioKeys = cachedAudio.filter((url) => url.endsWith(".mp3"));
-  assert(audioKeys.length >= 22, `cached mp3s ${audioKeys.length}: ${cachedAudio.join("\n")}`);
+  assert(audioKeys.length >= 16, `cached mp3s ${audioKeys.length}: ${cachedAudio.join("\n")}`);
+  assert(!audioKeys.some((url) => url.endsWith("/hello.mp3")), "placeholder hello.mp3 is still cached");
+
+  const homeCounts = await page.evaluate(() => ({
+    due: document.querySelector("[data-count='due']").textContent,
+    fresh: document.querySelector("[data-count='new']").textContent,
+    learned: document.querySelector("[data-count='learned']").textContent,
+  }));
+  assert(homeCounts.due === "0" && homeCounts.fresh === "16" && homeCounts.learned === "0", JSON.stringify(homeCounts));
+
+  const homeButtons = await page.$$eval("#main button", (buttons) => buttons.map((button) => ({
+    text: button.innerText.replace(/\s+/g, " ").trim(),
+    action: button.dataset.action || "",
+    goto: button.dataset.goto || "",
+  })));
+  assert(homeButtons.length >= 8, `home controls ${homeButtons.length}`);
+  for (let index = 0; index < homeButtons.length; index += 1) {
+    const point = await page.evaluate((buttonIndex) => {
+      const button = [...document.querySelectorAll("#main button")][buttonIndex];
+      const main = document.getElementById("main");
+      button.scrollIntoView({ block: "nearest" });
+      const rect = button.getBoundingClientRect();
+      const bounds = main.getBoundingClientRect();
+      const top = Math.max(rect.top, bounds.top + 1);
+      const bottom = Math.min(rect.bottom, bounds.bottom - 1);
+      const left = Math.max(rect.left, bounds.left + 1);
+      const right = Math.min(rect.right, bounds.right - 1);
+      if (bottom - top < 2 || right - left < 2) {
+        return { ok: false, reason: "outside", text: button.innerText, rect, bounds };
+      }
+      const x = (left + right) / 2;
+      const y = (top + bottom) / 2;
+      const hit = document.elementFromPoint(x, y);
+      const target = hit && hit.closest("button");
+      return {
+        ok: target === button,
+        x,
+        y,
+        text: button.innerText.replace(/\s+/g, " ").trim().slice(0, 50),
+        hit: hit ? `${hit.tagName}.${hit.className}` : "none",
+      };
+    }, index);
+    assert(point.ok, `${homeButtons[index].text} not tappable ${JSON.stringify(point)}`);
+  }
+  await page.tap("[data-nav='progress']");
+  await page.waitForSelector("[data-screen='progress']");
+  await page.tap("[data-nav='home']");
+  await page.waitForSelector("[data-screen='home']");
+  await page.tap("[data-action='level'][data-level='2']");
+  await page.waitForFunction(() => document.querySelector("[data-count='new']").textContent === "4");
+  await page.tap("[data-action='tag'][data-tag='음식']");
+  await page.waitForFunction(() => document.querySelector("[data-count='new']").textContent === "0");
+  await page.tap("[data-action='level'][data-level='0']");
+  await page.tap("[data-action='tag'][data-tag='']");
+  await page.waitForFunction(() => document.querySelector("[data-count='new']").textContent === "16");
+  const start = await page.$("[data-goto='today']");
+  const startBox = await start.boundingBox();
+  await page.touchscreen.tap(startBox.x + startBox.width / 2, startBox.y + startBox.height / 2);
+  await page.waitForSelector("[data-screen='practice']");
+  await page.evaluate(() => { location.hash = "home"; });
+  await page.waitForSelector("[data-screen='home']");
+  await page.tap("[data-goto='listen']");
+  await page.waitForSelector("[data-mode='listen']");
+  await page.evaluate(() => { location.hash = "home"; });
+  await page.waitForSelector("[data-screen='home']");
 
   await openMode(page, "listen");
   const orderA = await page.evaluate(() => window.__study.state.practice.queue.map((item) => item.expr.id).join(","));
   await page.click("[data-action='shuffle']");
   const orderB = await page.evaluate(() => window.__study.state.practice.queue.map((item) => item.expr.id).join(","));
   assert(orderA !== orderB, "shuffle did not change order");
-  assert(orderA.split(",").length === 22, "listen deck is not the full set");
+  const newCap = await page.evaluate(() => window.__study.NEW_PER_DAY);
+  assert(orderA.split(",").length === newCap, `listen deck ${orderA.split(",").length}, cap ${newCap}`);
   await shot(page, "02-listen");
 
   await page.click("[data-action='play']");
@@ -105,12 +170,13 @@ try {
   const preserves = await page.evaluate(() => window.__study.nativeAudio.preservesPitch);
   assert(preserves === true, "preservesPitch");
   await page.click("[data-action='judge'][data-outcome='missed']");
-  await page.waitForFunction(() => document.body.textContent.includes("다시 볼 표현으로 기록했어요"));
+  await page.waitForFunction(() => document.body.textContent.includes("내일 다시 짧게 복습해요"));
 
   await openMode(page, "choice");
-  for (let step = 0; step < 22; step += 1) {
+  const choiceSteps = await page.evaluate(() => window.__study.state.practice.queue.length);
+  for (let step = 0; step < choiceSteps; step += 1) {
     const words = await page.evaluate(() => window.__study.current()?.expr.english.split(/\s+/).length || 0);
-    if (words >= 5) break;
+    if (words >= 2) break;
     await page.click("[data-action='next']");
     await page.waitForSelector("[data-mode='choice']");
   }
@@ -174,8 +240,12 @@ try {
   await ready(page);
   await page.evaluate(() => { location.hash = "today"; });
   await page.waitForSelector("[data-mode]");
-  const mixed = await page.evaluate(() => window.__study.state.practice.queue.map((item) => item.mode));
-  assert(mixed.length === 8, `today length ${mixed.length}`);
+  let mixed = await page.evaluate(() => window.__study.state.practice.queue.map((item) => item.mode));
+  for (let attempt = 0; attempt < 4 && new Set(mixed).size < 2; attempt += 1) {
+    await page.click("[data-action='shuffle']");
+    mixed = await page.evaluate(() => window.__study.state.practice.queue.map((item) => item.mode));
+  }
+  assert(mixed.length >= 1 && mixed.length <= 25, `today length ${mixed.length}`);
   assert(new Set(mixed).size > 1, `today modes ${mixed.join(",")}`);
   await shot(page, "08-today");
 
@@ -183,7 +253,7 @@ try {
   await page.goto(`${BASE}#home`, { waitUntil: "domcontentloaded" });
   await ready(page);
   await shot(page, "09-desktop");
-  await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+  await page.setViewport({ width: 412, height: 915, isMobile: true, hasTouch: true });
 
   await page.setOfflineMode(true);
   const offlineResponse = await page.reload({ waitUntil: "domcontentloaded", timeout: 15000 });
@@ -191,13 +261,14 @@ try {
   await page.waitForSelector("[data-screen='home']", { timeout: 10000 });
   const offlineHome = await page.evaluate(() => document.body.innerText);
   assert(offlineHome.includes("오프라인"), "offline banner missing");
-  assert(offlineHome.includes("/ 22"), "expressions missing offline");
+  assert(offlineHome.includes("/ 16"), "expressions missing offline");
   await shot(page, "10-offline-home");
 
   const offlineAudio = await page.evaluate(async () => {
-    const full = await fetch("audio/hello.mp3");
+    const id = window.__study.state.expressions[0].id;
+    const full = await fetch(`audio/${id}.mp3`);
     const fullBuffer = await full.arrayBuffer();
-    const ranged = await fetch("audio/hello.mp3", { headers: { Range: "bytes=0-200" } });
+    const ranged = await fetch(`audio/${id}.mp3`, { headers: { Range: "bytes=0-200" } });
     const rangedBuffer = await ranged.arrayBuffer();
     return {
       status: full.status,
@@ -234,6 +305,53 @@ try {
   await new Promise((resolve) => setTimeout(resolve, 400));
   await page.click("[data-action='record']");
   await page.waitForSelector("[data-action='play-user']:not([disabled])");
+
+  await page.evaluate(() => { location.hash = "today"; });
+  await page.waitForSelector("[data-mode], [data-screen='empty']");
+  const offlineSession = await page.evaluate(() => {
+    const deck = window.__study.state.practice;
+    return {
+      len: deck.queue.length,
+      modes: deck.queue.map((item) => item.mode),
+      mixed: deck.mixed,
+    };
+  });
+  assert(offlineSession.mixed, "offline today is not a mixed session");
+  assert(offlineSession.len >= 1 && offlineSession.len <= 25, `offline session ${offlineSession.len}`);
+  assert(!offlineSession.modes.includes("pronounce"), `offline modes ${offlineSession.modes.join(",")}`);
+  for (let step = 0; step < offlineSession.len; step += 1) {
+    const mode = await page.evaluate(() => window.__study.current()?.mode);
+    if (mode === "listen" || mode === "choice" || mode === "type") break;
+    await page.click("[data-action='next']");
+    await page.waitForSelector("[data-mode]");
+  }
+  await page.evaluate(() => {
+    const item = window.__study.current();
+    if (!item) throw new Error("no offline card");
+    if (item.mode === "listen") {
+      document.querySelector("[data-action='judge'][data-outcome='correct']").click();
+      return;
+    }
+    if (item.mode === "choice") {
+      const answer = window.__study.wordAt(item.expr.english, item.blanks[0]);
+      const button = [...document.querySelectorAll(".choice")].find((el) => el.textContent === answer);
+      if (!button) throw new Error(`missing choice ${answer}`);
+      button.click();
+      return;
+    }
+    if (item.mode === "type") {
+      const answer = window.__study.wordAt(item.expr.english, item.blanks[0]);
+      document.querySelector("input[name='blank']").value = answer;
+      document.querySelector("form").requestSubmit();
+      return;
+    }
+    throw new Error(`could not grade ${item.mode}`);
+  });
+  await page.waitForFunction(() => {
+    const item = window.__study.current();
+    const saved = JSON.parse(localStorage.getItem("maeil-english-progress-v1") || "{}");
+    return Boolean(item && saved[item.expr.id] && saved[item.expr.id].due);
+  });
 
   await page.evaluate(() => { location.hash = "pronounce"; });
   await page.waitForFunction(() => document.body.textContent.includes("오프라인 상태예요"));

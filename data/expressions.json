@@ -1,180 +1,193 @@
 {
   "expressions": [
     {
-      "id": "hello",
-      "english": "Hello.",
-      "korean": "안녕하세요.",
-      "example": "Hello. Nice to meet you.",
-      "notes": "사람을 만날 때 가장 먼저 쓰는 인사예요.",
-      "added": "2026-11-30"
+      "id": "hows-it-going",
+      "english": "How's it going?",
+      "korean": "잘 지내요? / 요즘 어때요?",
+      "example": "Hey! How's it going?",
+      "notes": "How are you?보다 편한 인사. How's = How is",
+      "added": "2026-11-30",
+      "level": 1,
+      "tags": [
+        "인사"
+      ]
     },
     {
-      "id": "hi-how-are-you",
-      "english": "Hi, how are you?",
-      "korean": "안녕, 어떻게 지내?",
-      "example": "Hi, how are you? I'm good.",
-      "notes": "안부를 물을 때 써요. How are you?는 \"어떻게 지내?\"예요.",
-      "added": "2026-11-30"
+      "id": "im-good-how-about-you",
+      "english": "I'm good, how about you?",
+      "korean": "잘 지내요, 당신은요?",
+      "example": "A: How's it going? B: I'm good, how about you?",
+      "notes": "Pretty good, thanks! / Not bad. 도 가능",
+      "added": "2026-11-30",
+      "level": 1,
+      "tags": [
+        "인사"
+      ]
     },
     {
-      "id": "im-fine-thanks",
-      "english": "I'm fine, thank you.",
-      "korean": "잘 지내요, 고마워요.",
-      "example": "I'm fine, thank you. And you?",
-      "notes": "안부를 물으면 이렇게 답해요. And you?를 붙이면 \"너는요?\"가 돼요.",
-      "added": "2026-11-30"
+      "id": "i-was-lying-in-bed-all-day",
+      "english": "I was lying in bed all day.",
+      "korean": "하루 종일 침대에 누워 있었어.",
+      "notes": "lie(라이, 눕다) → lying. lay(내려놓다)와 구분",
+      "added": "2026-11-30",
+      "level": 2,
+      "tags": [
+        "일상",
+        "휴식"
+      ]
     },
     {
-      "id": "nice-to-meet-you",
-      "english": "Nice to meet you.",
-      "korean": "만나서 반가워요.",
-      "example": "Hi, I'm Tom. Nice to meet you.",
-      "notes": "처음 만난 사람에게, 이름을 말한 뒤에 써요.",
-      "added": "2026-11-30"
+      "id": "when-i-lie-in-bed-all-day-i-get-tired",
+      "english": "When I lie in bed all day, I get tired.",
+      "korean": "하루 종일 누워 있으면 피곤해져.",
+      "notes": "When ~, I ~ 패턴: ~하면 ~해",
+      "added": "2026-11-30",
+      "level": 2,
+      "tags": [
+        "일상",
+        "패턴"
+      ]
     },
     {
-      "id": "whats-your-name",
-      "english": "What's your name?",
-      "korean": "이름이 뭐예요?",
-      "example": "What's your name? My name is Mina.",
-      "notes": "이름을 물을 때 써요.",
-      "added": "2026-11-30"
+      "id": "i-feel-better-after-a-drink",
+      "english": "I feel better after a drink.",
+      "korean": "한잔하면 기분이 나아져.",
+      "example": "When I have a drink, I feel better.",
+      "notes": "have a drink = 보통 술 한잔. a 빠뜨리지 않기",
+      "added": "2026-11-30",
+      "level": 2,
+      "tags": [
+        "감정",
+        "술"
+      ]
     },
     {
-      "id": "my-name-is",
-      "english": "My name is Mina.",
-      "korean": "제 이름은 미나예요.",
-      "example": "Hello. My name is Mina.",
-      "notes": "Mina 자리에 자기 이름을 넣어 말해요.",
-      "added": "2026-11-30"
+      "id": "im-craving-chicken",
+      "english": "I'm craving chicken.",
+      "korean": "치킨 당겨.",
+      "notes": "craving(크레이빙). carving(조각)과 철자 구분. I'm having chicken은 '치킨 먹을 거야'",
+      "added": "2026-11-30",
+      "level": 1,
+      "tags": [
+        "음식"
+      ]
     },
     {
-      "id": "good-morning",
-      "english": "Good morning.",
-      "korean": "좋은 아침이에요.",
-      "example": "Good morning. How are you?",
-      "notes": "아침 인사예요.",
-      "added": "2026-11-30"
+      "id": "im-sick-of-coffee",
+      "english": "I'm sick of coffee.",
+      "korean": "커피 지긋지긋해 / 질렸어.",
+      "example": "I'm sick of coffee. I'm craving a beer.",
+      "added": "2026-11-30",
+      "level": 1,
+      "tags": [
+        "감정",
+        "음식"
+      ]
     },
     {
-      "id": "good-night",
-      "english": "Good night.",
-      "korean": "잘 자요.",
-      "example": "Good night. See you tomorrow.",
-      "notes": "밤에 헤어질 때 쓰는 인사예요.",
-      "added": "2026-11-30"
+      "id": "im-working-out",
+      "english": "I'm working out.",
+      "korean": "운동 중이야.",
+      "notes": "work(일하다) / work out(운동하다) / workout(명사, 운동)",
+      "added": "2026-11-30",
+      "level": 1,
+      "tags": [
+        "운동"
+      ]
     },
     {
-      "id": "thank-you",
-      "english": "Thank you.",
-      "korean": "고마워요.",
-      "example": "Thank you for your help.",
-      "notes": "감사할 때 써요. 더 강하게 말하려면 Thank you very much.",
-      "added": "2026-11-30"
+      "id": "im-having-chicken-breast",
+      "english": "I'm having chicken breast.",
+      "korean": "닭가슴살 먹을 거야.",
+      "notes": "breast는 브레스트로 읽음",
+      "added": "2026-11-30",
+      "level": 1,
+      "tags": [
+        "음식",
+        "다이어트"
+      ]
     },
     {
-      "id": "youre-welcome",
-      "english": "You're welcome.",
-      "korean": "천만에요.",
-      "example": "Thank you. You're welcome.",
-      "notes": "고마워요라는 말을 들었을 때의 답이에요.",
-      "added": "2026-11-30"
+      "id": "im-craving-oily-food-but-im-working-out-so-im-having-chicken-breast",
+      "english": "I'm craving oily food, but I'm working out, so I'm having chicken breast.",
+      "korean": "기름진 음식이 당기는데, 운동 중이라 닭가슴살 먹을 거야.",
+      "notes": "food(음식) vs foot(발) 발음 주의",
+      "added": "2026-11-30",
+      "level": 3,
+      "tags": [
+        "음식",
+        "운동",
+        "패턴"
+      ]
     },
     {
-      "id": "excuse-me",
-      "english": "Excuse me.",
-      "korean": "실례합니다.",
-      "example": "Excuse me. Where is the station?",
-      "notes": "길을 묻거나 사람 사이를 지나갈 때 먼저 말해요.",
-      "added": "2026-11-30"
+      "id": "do-you-want-chicken-breast",
+      "english": "Do you want chicken breast?",
+      "korean": "닭가슴살 먹을래?",
+      "notes": "질문은 앞에 Do",
+      "added": "2026-11-30",
+      "level": 1,
+      "tags": [
+        "음식",
+        "질문"
+      ]
     },
     {
-      "id": "im-sorry",
-      "english": "I'm sorry.",
-      "korean": "미안해요.",
-      "example": "I'm sorry. I don't understand.",
-      "notes": "사과할 때 써요.",
-      "added": "2026-11-30"
+      "id": "im-on-a-diet",
+      "english": "I'm on a diet.",
+      "korean": "다이어트 중이야.",
+      "example": "I'm craving chicken, but I'm on a diet, so I'm having chicken breast.",
+      "notes": "diet는 다이엇",
+      "added": "2026-11-30",
+      "level": 1,
+      "tags": [
+        "다이어트"
+      ]
     },
     {
-      "id": "yes-please",
-      "english": "Yes, please.",
-      "korean": "네, 부탁해요.",
-      "example": "Would you like some tea? Yes, please.",
-      "notes": "상대의 제안을 정중하게 받아들일 때 써요.",
-      "added": "2026-11-30"
+      "id": "im-starving",
+      "english": "I'm starving.",
+      "korean": "배고파 죽겠어.",
+      "notes": "stuffed(배불러)와 반대",
+      "added": "2026-11-30",
+      "level": 1,
+      "tags": [
+        "음식"
+      ]
     },
     {
-      "id": "no-thank-you",
-      "english": "No, thank you.",
-      "korean": "아니요, 괜찮아요.",
-      "example": "Would you like coffee? No, thank you.",
-      "notes": "제안을 부드럽게 거절할 때 써요.",
-      "added": "2026-11-30"
+      "id": "im-stuffed",
+      "english": "I'm stuffed.",
+      "korean": "배불러.",
+      "notes": "스터프트. 식당에서 '더는 못 먹어요'",
+      "added": "2026-11-30",
+      "level": 1,
+      "tags": [
+        "음식"
+      ]
     },
     {
-      "id": "i-dont-understand",
-      "english": "I don't understand.",
-      "korean": "이해가 안 돼요.",
-      "example": "Sorry, I don't understand.",
-      "notes": "상대의 말이 어려울 때 솔직하게 말해요.",
-      "added": "2026-11-30"
+      "id": "im-so-tired-today",
+      "english": "I'm so tired today.",
+      "korean": "오늘 너무 피곤해.",
+      "added": "2026-11-30",
+      "level": 1,
+      "tags": [
+        "감정",
+        "일상"
+      ]
     },
     {
-      "id": "say-that-again",
-      "english": "Can you say that again, please?",
-      "korean": "다시 한 번 말해 주실래요?",
-      "example": "Can you say that again, please? Slowly.",
-      "notes": "못 들었을 때 다시 부탁하는 말이에요.",
-      "added": "2026-11-30"
-    },
-    {
-      "id": "where-is-the-bathroom",
-      "english": "Where is the bathroom?",
-      "korean": "화장실이 어디에 있어요?",
-      "example": "Excuse me. Where is the bathroom?",
-      "notes": "bathroom은 화장실이에요. 앞에 Excuse me.를 붙여요.",
-      "added": "2026-11-30"
-    },
-    {
-      "id": "how-much-is-this",
-      "english": "How much is this?",
-      "korean": "이것은 얼마예요?",
-      "example": "How much is this? It's five dollars.",
-      "notes": "가게에서 가격을 물을 때 써요.",
-      "added": "2026-11-30"
-    },
-    {
-      "id": "water-please",
-      "english": "I would like some water, please.",
-      "korean": "물 좀 주세요.",
-      "example": "I would like some water, please.",
-      "notes": "카페나 식당에서 정중하게 부탁할 때 써요.",
-      "added": "2026-11-30"
-    },
-    {
-      "id": "see-you-later",
-      "english": "See you later.",
-      "korean": "나중에 봐요.",
-      "example": "I have to go. See you later.",
-      "notes": "헤어질 때 쓰는 가벼운 인사예요.",
-      "added": "2026-11-30"
-    },
-    {
-      "id": "have-a-nice-day",
-      "english": "Have a nice day.",
-      "korean": "좋은 하루 보내요.",
-      "example": "Thank you. Have a nice day.",
-      "notes": "가게에서 계산한 뒤에 자주 듣는 인사예요.",
-      "added": "2026-11-30"
-    },
-    {
-      "id": "can-you-help-me",
-      "english": "Can you help me?",
-      "korean": "도와주실래요?",
-      "example": "Excuse me. Can you help me?",
-      "notes": "도움이 필요할 때 써요.",
-      "added": "2026-11-30"
+      "id": "i-feel-like-staying-home",
+      "english": "I feel like staying home.",
+      "korean": "집에 있고 싶어.",
+      "notes": "I feel like ~ing = ~하고 싶어",
+      "added": "2026-11-30",
+      "level": 2,
+      "tags": [
+        "일상",
+        "패턴"
+      ]
     }
   ]
 }

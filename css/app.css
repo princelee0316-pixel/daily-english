@@ -482,6 +482,32 @@ button { touch-action: manipulation; }
   margin-bottom: 8px;
 }
 
+.home-stats { margin: 2px 0 10px; }
+
+.filters { display: grid; gap: 8px; margin: 0 0 12px; }
+
+.filters .seg { margin-top: 0; flex-wrap: wrap; }
+
+.filters .seg button { flex: 1 1 44px; min-width: 44px; }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chip-btn {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 6px 12px;
+  font-weight: 700;
+}
+
+.chip-btn.on {
+  background: var(--green-soft);
+  color: var(--green-deep);
+  border-color: transparent;
+}
+
 .stat-row div {
   flex: 1;
   background: var(--card);

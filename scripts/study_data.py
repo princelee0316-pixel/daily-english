@@ -13,7 +13,7 @@ AUDIO_DIR = ROOT / "audio"
 SW_PATH = ROOT / "sw.js"
 SOURCES_PATH = AUDIO_DIR / "sources.json"
 
-KEY_ORDER = ("id", "english", "korean", "example", "notes", "added")
+KEY_ORDER = ("id", "english", "korean", "example", "notes", "added", "level", "tags")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 VERSION_RE = re.compile(r'(const VERSION = ")(\d+)(")')
 HANGUL_RE = re.compile(r"[가-힣]")
@@ -51,6 +51,10 @@ def order_item(item: dict) -> dict:
         value = item[key]
         if value in ("", None) and key in ("example", "notes"):
             continue
+        if key == "level" and value in ("", None):
+            continue
+        if key == "tags" and not value:
+            continue
         ordered[key] = value
     for key, value in item.items():
         if key not in ordered:
@@ -62,7 +66,12 @@ def slugify(text: str) -> str:
     text = text.lower().replace("'", "").replace("’", "")
     text = re.sub(r"[^a-z0-9]+", "-", text).strip("-")
     text = re.sub(r"-{2,}", "-", text)
-    return (text[:48].strip("-")) or "expr"
+    if len(text) > 80:
+        trimmed = text[:80].rstrip("-")
+        if "-" in trimmed:
+            trimmed = trimmed.rsplit("-", 1)[0]
+        text = trimmed.strip("-")
+    return text or "expr"
 
 
 def english_key(text: str) -> str:
@@ -77,6 +86,50 @@ def parse_added(value: str) -> str:
     except ValueError as exc:
         raise DataError(f"added must be YYYY-MM-DD, got {value!r}") from exc
     return value
+
+
+def normalize_level(value: object) -> int | None:
+    if value in ("", None):
+        return None
+    if isinstance(value, bool):
+        raise DataError("level must be an integer from 1 to 5")
+    if isinstance(value, float):
+        if not value.is_integer():
+            raise DataError(f"level must be an integer from 1 to 5, got {value!r}")
+        value = int(value)
+    if isinstance(value, str):
+        text = value.strip()
+        if not re.fullmatch(r"[1-5]", text):
+            raise DataError(f"level must be an integer from 1 to 5, got {value!r}")
+        return int(text)
+    if isinstance(value, int):
+        if value < 1 or value > 5:
+            raise DataError(f"level must be an integer from 1 to 5, got {value!r}")
+        return value
+    raise DataError(f"level must be an integer from 1 to 5, got {value!r}")
+
+
+def normalize_tags(value: object) -> list[str] | None:
+    if value in ("", None):
+        return None
+    if isinstance(value, str):
+        parts = value.split(",")
+    elif isinstance(value, list):
+        parts = value
+    else:
+        raise DataError("tags must be a list of strings")
+    tags: list[str] = []
+    for part in parts:
+        if not isinstance(part, str):
+            raise DataError("tags must be a list of strings")
+        tag = re.sub(r"\s+", " ", part).strip()
+        if not tag:
+            continue
+        if len(tag) > 24 or any(char in tag for char in ",\n\r\t"):
+            raise DataError(f"tag must be 24 characters or fewer, got {tag!r}")
+        if tag not in tags:
+            tags.append(tag)
+    return tags or None
 
 
 def normalize_new_item(raw: dict, used_ids: set[str], today: str) -> dict:
@@ -121,8 +174,14 @@ def normalize_new_item(raw: dict, used_ids: set[str], today: str) -> dict:
         item["example"] = example
     if notes:
         item["notes"] = notes
+    level = normalize_level(raw.get("level"))
+    tags = normalize_tags(raw.get("tags"))
+    if level is not None:
+        item["level"] = level
+    if tags:
+        item["tags"] = tags
     for key, value in raw.items():
-        if key not in item and key not in ("id", "english", "korean", "example", "notes", "added"):
+        if key not in item and key not in ("id", "english", "korean", "example", "notes", "added", "level", "tags"):
             item[key] = value
     return order_item(item)
 

@@ -34,9 +34,9 @@ Then open http://127.0.0.1:8734
 - **빈칸 고르기 / 빈칸 쓰기** — a different word is hidden every time you see the sentence. Multiple choice or typing. **문장 듣기** plays the full sentence.
 - **따라 말하기** — record with the microphone and play it next to the native audio. This stays on the phone.
 - **발음 확인** — Chrome’s English speech recognizer (`en-US`) transcribes what you said, marks each word, and scores it. 80 or above is stored as correct. If you are offline or the browser has no recognizer, the screen says so in Korean instead of failing quietly.
-- **오늘의 연습** — eight cards, mixed types, new order every time you start.
+- **오늘의 연습** — cards that are due today, plus up to 10 expressions you have not graded yet. The session stops at 25 cards. Types are mixed, and the order changes every time you start. On the home screen you can limit that session to one level or one tag.
 
-The order is a weighted shuffle. Expressions added in the last two weeks, and ones you have missed, tend to come first. Nothing is removed from the deck; the weak and new ones just show up earlier. Progress is kept in `localStorage` under `maeil-english-progress-v1` as `seen`, `correct`, and `missed` per id.
+Scheduling is a short spaced-repetition ladder. A correct answer moves the next review along 1 day, 3 days, 7 days, 16 days, 35 days, and then about 2.2× the previous gap. A miss sets the interval back to 1 day, so that expression comes back tomorrow. Cards you already know well stay out of the daily pile. Progress stays in `localStorage` under `maeil-english-progress-v1`. Older saves that only have `seen`, `correct`, and `missed` still load: graded cards become due today, and ids that are no longer in the file are ignored.
 
 ## Add the day’s sentences
 
@@ -62,7 +62,9 @@ One command appends sentences and generates only the missing audio:
     "korean": "내일 봐요.",
     "example": "I have to go. See you tomorrow.",
     "notes": "내일 다시 만나기로 할 때",
-    "added": "2026-12-01"
+    "added": "2026-12-01",
+    "level": 1,
+    "tags": ["인사"]
   }
 ]
 ```
@@ -73,7 +75,9 @@ One command appends sentences and generates only the missing audio:
 .venv/bin/python scripts/add_expression.py \
   --english "See you tomorrow." \
   --korean "내일 봐요." \
-  --notes "내일 다시 만나기로 할 때"
+  --notes "내일 다시 만나기로 할 때" \
+  --level 1 \
+  --tags "인사,작별"
 ```
 
 If you edit `data/expressions.json` by hand, generate audio afterwards:
@@ -110,7 +114,9 @@ git push origin main
       "korean": "내일 봐요.",
       "example": "I have to go. See you tomorrow.",
       "notes": "내일 다시 만나기로 할 때",
-      "added": "2026-12-01"
+      "added": "2026-12-01",
+      "level": 1,
+      "tags": ["인사"]
     }
   ]
 }
@@ -120,10 +126,12 @@ git push origin main
 | --- | --- | --- |
 | `id` | yes | File name `audio/<id>.mp3`. Lowercase letters, numbers, hyphens. |
 | `english` | yes | Sentence that is spoken, quizzed, and scored. |
-| `korean` | yes | Meaning shown in the app. Must include Hangul. |
+| `korean` | yes | Meaning shown in the app. Must include Hangul. Alternatives can be written with ` / `. |
 | `example` | no | Extra English line. Not turned into audio. |
 | `notes` | no | Short Korean note. |
-| `added` | yes | `YYYY-MM-DD`. Newer dates are practiced sooner. |
+| `added` | yes | `YYYY-MM-DD`. Shown on the card. Scheduling uses review history, not this date. |
+| `level` | no | Integer 1–5. Home can start a session of one level. |
+| `tags` | no | List of short strings. Home can start a session of one tag. |
 
 Keep ids stable. If you change `english` and keep the id, `generate_audio.py` replaces the mp3.
 

@@ -27,6 +27,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--notes", default="", help="Optional Korean note")
     parser.add_argument("--id", default="", help="Optional id. Lowercase letters, numbers, hyphens.")
     parser.add_argument("--added", default="", help="Date added, YYYY-MM-DD. Defaults to today.")
+    parser.add_argument("--level", type=int, default=None, help="Optional difficulty from 1 to 5")
+    parser.add_argument("--tags", default="", help="Optional comma-separated tags")
     parser.add_argument("--file", type=Path, help="JSON object, list, or {expressions: [...]}")
     parser.add_argument("--data", type=Path, default=study_data.DATA_PATH)
     parser.add_argument("--audio-dir", type=Path, default=study_data.AUDIO_DIR)
@@ -54,6 +56,10 @@ def collect_items(args: argparse.Namespace) -> list[dict]:
             item["id"] = args.id
         if args.added:
             item["added"] = args.added
+        if args.level is not None:
+            item["level"] = args.level
+        if args.tags.strip():
+            item["tags"] = [part.strip() for part in args.tags.split(",") if part.strip()]
         items.append(item)
     if not items:
         raise study_data.DataError("pass --file today.json, or --english and --korean")
