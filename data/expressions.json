@@ -213,6 +213,124 @@
         "운동",
         "패턴"
       ]
+    },
+    {
+      "id": "i-slept-in",
+      "english": "I slept in.",
+      "korean": "늦잠 잤어.",
+      "example": "I slept in, so I'm running late.",
+      "notes": "sleep의 과거는 slept. 매직e: late, make, take, name",
+      "added": "2026-12-01",
+      "level": 1,
+      "tags": [
+        "일상",
+        "수면"
+      ]
+    },
+    {
+      "id": "im-running-late",
+      "english": "I'm running late.",
+      "korean": "나 늦었어 / 늦어가고 있어.",
+      "example": "I slept in, so I'm running late.",
+      "notes": "I'm + ~ing 패턴",
+      "added": "2026-12-01",
+      "level": 1,
+      "tags": [
+        "일상",
+        "시간"
+      ]
+    },
+    {
+      "id": "im-on-my-way",
+      "english": "I'm on my way.",
+      "korean": "지금 가는 중이야.",
+      "example": "Sorry, I'm running late. I'm on my way!",
+      "added": "2026-12-01",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "i-need-a-break",
+      "english": "I need a break.",
+      "korean": "좀 쉬어야겠어.",
+      "example": "I'm so tired. I need a break.",
+      "added": "2026-12-01",
+      "level": 1,
+      "tags": [
+        "일상",
+        "휴식"
+      ]
+    },
+    {
+      "id": "its-up-to-you",
+      "english": "It's up to you.",
+      "korean": "네 마음대로 해 / 네가 정해.",
+      "example": "Chicken or pizza? It's up to you.",
+      "added": "2026-12-01",
+      "level": 2,
+      "tags": [
+        "일상",
+        "결정"
+      ]
+    },
+    {
+      "id": "sounds-good",
+      "english": "Sounds good!",
+      "korean": "좋아! / 괜찮네!",
+      "example": "Let's get coffee. — Sounds good!",
+      "added": "2026-12-01",
+      "level": 1,
+      "tags": [
+        "일상",
+        "동의"
+      ]
+    },
+    {
+      "id": "never-mind",
+      "english": "Never mind.",
+      "korean": "신경 쓰지 마 / 아냐 됐어.",
+      "example": "Oh, never mind. I found it.",
+      "added": "2026-12-01",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "let-me-check",
+      "english": "Let me check.",
+      "korean": "확인해 볼게.",
+      "example": "Hold on, let me check.",
+      "added": "2026-12-01",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "im-almost-there",
+      "english": "I'm almost there.",
+      "korean": "거의 다 왔어.",
+      "example": "Wait for me, I'm almost there.",
+      "added": "2026-12-01",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "that-makes-sense",
+      "english": "That makes sense.",
+      "korean": "아, 이해가 되네 / 일리 있네.",
+      "example": "Oh, that makes sense!",
+      "added": "2026-12-01",
+      "level": 2,
+      "tags": [
+        "일상",
+        "대화"
+      ]
     }
   ]
 }
