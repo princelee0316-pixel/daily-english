@@ -331,6 +331,98 @@
         "일상",
         "대화"
       ]
+    },
+    {
+      "id": "whats-up",
+      "english": "What's up?",
+      "korean": "뭐 해? / 잘 지내?",
+      "example": "What's up? — Not much.",
+      "notes": "How's it going?보다 더 캐주얼한 인사. 대답: Not much.",
+      "added": "2026-12-02",
+      "level": 1,
+      "tags": [
+        "인사"
+      ]
+    },
+    {
+      "id": "take-your-time",
+      "english": "Take your time.",
+      "korean": "천천히 해.",
+      "notes": "take your가 연결되어 들림",
+      "added": "2026-12-02",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "no-worries",
+      "english": "No worries.",
+      "korean": "괜찮아 / 걱정 마.",
+      "example": "Sorry I'm late! — No worries.",
+      "added": "2026-12-02",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "im-in-a-hurry",
+      "english": "I'm in a hurry.",
+      "korean": "나 급해 / 바빠.",
+      "notes": "I'm in a가 연결되어 들림",
+      "added": "2026-12-02",
+      "level": 1,
+      "tags": [
+        "일상",
+        "시간"
+      ]
+    },
+    {
+      "id": "me-too",
+      "english": "Me too.",
+      "korean": "나도.",
+      "example": "I'm starving. — Me too!",
+      "added": "2026-12-02",
+      "level": 1,
+      "tags": [
+        "일상",
+        "동의"
+      ]
+    },
+    {
+      "id": "see-you-later",
+      "english": "See you later.",
+      "korean": "나중에 봐.",
+      "notes": "later의 t가 ㄹ처럼 들림",
+      "added": "2026-12-02",
+      "level": 1,
+      "tags": [
+        "인사"
+      ]
+    },
+    {
+      "id": "can-you-say-that-again",
+      "english": "Can you say that again?",
+      "korean": "다시 말해 줄래요?",
+      "notes": "Can you가 연결되어 들림",
+      "added": "2026-12-02",
+      "level": 2,
+      "tags": [
+        "질문",
+        "대화"
+      ]
+    },
+    {
+      "id": "im-not-sure",
+      "english": "I'm not sure.",
+      "korean": "잘 모르겠어.",
+      "notes": "not sure에서 t가 거의 안 들림",
+      "added": "2026-12-02",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
     }
   ]
 }
