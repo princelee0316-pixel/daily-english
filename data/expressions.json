@@ -423,6 +423,123 @@
       "tags": [
         "일상"
       ]
+    },
+    {
+      "id": "what-do-you-mean",
+      "english": "What do you mean?",
+      "korean": "무슨 뜻이야?",
+      "notes": "빠르게 와루유 민",
+      "added": "2026-12-03",
+      "level": 2,
+      "tags": [
+        "질문",
+        "대화"
+      ]
+    },
+    {
+      "id": "good-for-you",
+      "english": "Good for you!",
+      "korean": "잘됐다! / 잘했네!",
+      "example": "I passed the test! — Good for you!",
+      "added": "2026-12-03",
+      "level": 1,
+      "tags": [
+        "대화",
+        "일상"
+      ]
+    },
+    {
+      "id": "im-down",
+      "english": "I'm down.",
+      "korean": "나도 콜! / 좋아, 할래.",
+      "example": "Want to get pizza? — I'm down!",
+      "added": "2026-12-03",
+      "level": 1,
+      "tags": [
+        "동의",
+        "일상"
+      ]
+    },
+    {
+      "id": "excuse-me",
+      "english": "Excuse me.",
+      "korean": "실례합니다 / 저기요.",
+      "added": "2026-12-03",
+      "level": 1,
+      "tags": [
+        "인사"
+      ]
+    },
+    {
+      "id": "its-not-a-big-deal",
+      "english": "It's not a big deal.",
+      "korean": "별일 아니야.",
+      "notes": "not a → 나러",
+      "added": "2026-12-03",
+      "level": 2,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "can-i-get-a-latte",
+      "english": "Can I get a latte?",
+      "korean": "라떼 한 잔 주세요.",
+      "notes": "주문 패턴 Can I get ~?",
+      "added": "2026-12-03",
+      "level": 1,
+      "tags": [
+        "질문",
+        "음식"
+      ]
+    },
+    {
+      "id": "im-just-looking",
+      "english": "I'm just looking.",
+      "korean": "그냥 구경하는 중이에요.",
+      "notes": "가게에서 Can I help you? 들을 때",
+      "added": "2026-12-03",
+      "level": 1,
+      "tags": [
+        "쇼핑",
+        "일상"
+      ]
+    },
+    {
+      "id": "pull-request-pr",
+      "english": "pull request (PR)",
+      "korean": "풀 리퀘스트(코드 합쳐 달라는 요청)",
+      "example": "Open a pull request",
+      "added": "2026-12-03",
+      "level": 2,
+      "tags": [
+        "실무",
+        "GitHub"
+      ]
+    },
+    {
+      "id": "merge",
+      "english": "Merge",
+      "korean": "병합하다.",
+      "notes": "Merge pull request 버튼",
+      "added": "2026-12-03",
+      "level": 2,
+      "tags": [
+        "실무",
+        "GitHub"
+      ]
+    },
+    {
+      "id": "deploy",
+      "english": "Deploy",
+      "korean": "배포하다.",
+      "example": "Deploying... / Deployed",
+      "added": "2026-12-03",
+      "level": 2,
+      "tags": [
+        "실무",
+        "개발"
+      ]
     }
   ]
 }
