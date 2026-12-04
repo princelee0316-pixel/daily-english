@@ -540,6 +540,117 @@
         "실무",
         "개발"
       ]
+    },
+    {
+      "id": "got-it",
+      "english": "Got it.",
+      "korean": "알겠어 / 알아들었어.",
+      "example": "got it 이어지며 t가 ㄹ처럼. Meet at 7? — Got it!",
+      "added": "2026-12-04",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "just-kidding",
+      "english": "Just kidding.",
+      "korean": "농담이야.",
+      "example": ": 저스 키링. You're fired! ...Just kidding! 끝 t·dd 약하게",
+      "added": "2026-12-04",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "im-so-jealous",
+      "english": "I'm so jealous.",
+      "korean": "완전 부럽다.",
+      "example": "I'm going to Japan! — I'm so jealous!",
+      "added": "2026-12-04",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "i-cant-wait",
+      "english": "I can't wait!",
+      "korean": "너무 기대돼! / 빨리 하고 싶어!",
+      "example": ") 웨잇. can't의 t는 살짝 끊기만. Pizza tonight? I can't wait!",
+      "added": "2026-12-04",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "what-time-is-it",
+      "english": "What time is it?",
+      "korean": "지금 몇 시야?",
+      "notes": "time is it이 한 덩어리로 타이미짓",
+      "added": "2026-12-04",
+      "level": 2,
+      "tags": [
+        "질문",
+        "시간"
+      ]
+    },
+    {
+      "id": "how-much-is-it",
+      "english": "How much is it?",
+      "korean": "얼마예요?",
+      "notes": "much is it 연결. 가게·택시에서",
+      "added": "2026-12-04",
+      "level": 2,
+      "tags": [
+        "질문"
+      ]
+    },
+    {
+      "id": "lets-grab-lunch",
+      "english": "Let's grab lunch.",
+      "korean": "점심 같이 먹자.",
+      "example": "grab = 간단히 먹다/사다. Let's grab coffee.도 OK",
+      "added": "2026-12-04",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "commit",
+      "english": "Commit",
+      "korean": "커밋 (코드 변경을 저장 기록으로 남기다)",
+      "notes": "Commit changes 버튼. 강세는 뒤 밋",
+      "added": "2026-12-04",
+      "level": 2,
+      "tags": [
+        "GitHub"
+      ]
+    },
+    {
+      "id": "approve",
+      "english": "Approve",
+      "korean": "승인하다.",
+      "example": "v. Approve / Approved 리뷰 상태. v는 윗니로 아랫입술",
+      "added": "2026-12-04",
+      "level": 2,
+      "tags": [
+        "GitHub"
+      ]
+    },
+    {
+      "id": "issue",
+      "english": "Issue",
+      "korean": "이슈 (버그·할 일 등록 글)",
+      "notes": "New issue / Close issue 버튼",
+      "added": "2026-12-04",
+      "level": 2,
+      "tags": [
+        "GitHub"
+      ]
     }
   ]
 }
