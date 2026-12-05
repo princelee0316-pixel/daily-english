@@ -651,6 +651,116 @@
       "tags": [
         "GitHub"
       ]
+    },
+    {
+      "id": "what-are-you-up-to",
+      "english": "What are you up to?",
+      "korean": "뭐 하고 있어? / 뭐 해?",
+      "example": "What are → 와러. — Not much.",
+      "added": "2026-12-05",
+      "level": 2,
+      "tags": [
+        "질문"
+      ]
+    },
+    {
+      "id": "im-on-it",
+      "english": "I'm on it.",
+      "korean": "내가 할게 / 처리 중이야.",
+      "example": "Can you fix this? — I'm on it!",
+      "added": "2026-12-05",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "hang-on-a-sec",
+      "english": "Hang on a sec.",
+      "korean": "잠깐만 기다려.",
+      "example": "sec = second",
+      "added": "2026-12-05",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "my-bad",
+      "english": "My bad.",
+      "korean": "내 실수야 / 미안.",
+      "notes": "(드). 끝 d 거의 안 들림",
+      "added": "2026-12-05",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "same-here",
+      "english": "Same here.",
+      "korean": "나도 그래.",
+      "example": "I'm so tired. — Same here.",
+      "added": "2026-12-05",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "its-on-me",
+      "english": "It's on me.",
+      "korean": "내가 쏠게 / 낼게.",
+      "example": "Coffee's on me today.",
+      "added": "2026-12-05",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "im-off-today",
+      "english": "I'm off today.",
+      "korean": "나 오늘 쉬어.",
+      "example": "I'm off today, so I slept in.",
+      "added": "2026-12-05",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "have-a-good-one",
+      "english": "Have a good one!",
+      "korean": "좋은 하루 보내!",
+      "notes": "헤어질 때 인사",
+      "added": "2026-12-05",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "branch",
+      "english": "Branch",
+      "korean": "브랜치 (코드 작업용 갈래)",
+      "example": "Create branch / main branch",
+      "added": "2026-12-05",
+      "level": 2,
+      "tags": [
+        "GitHub"
+      ]
+    },
+    {
+      "id": "review",
+      "english": "Review",
+      "korean": "검토(하다)",
+      "example": "Review changes / Request review",
+      "added": "2026-12-05",
+      "level": 2,
+      "tags": [
+        "GitHub"
+      ]
     }
   ]
 }

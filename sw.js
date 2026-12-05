@@ -1,7 +1,7 @@
 // Bumped by scripts/add_expression.py and scripts/generate_audio.py.
 // Relative URLs are resolved against this file, so a GitHub Pages
 // project site under /<repo>/ caches that subpath and not the domain root.
-const VERSION = "7";
+const VERSION = "8";
 const CACHE = `maeil-english-${VERSION}`;
 
 const SHELL = [
