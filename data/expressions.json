@@ -761,6 +761,119 @@
       "tags": [
         "GitHub"
       ]
+    },
+    {
+      "id": "long-time-no-see",
+      "english": "Long time no see!",
+      "korean": "오랜만이야!",
+      "notes": "(씨에 힘). 롱 타임 노 씨. 오랜만에 만난 친구에게",
+      "added": "2026-12-06",
+      "level": 1,
+      "tags": [
+        "시간",
+        "일상"
+      ]
+    },
+    {
+      "id": "take-care",
+      "english": "Take care.",
+      "korean": "몸조심해 / 잘 지내.",
+      "notes": "테잌 케어. 헤어질 때 따뜻한 인사",
+      "added": "2026-12-06",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "of-course",
+      "english": "Of course!",
+      "korean": "물론이지!",
+      "example": "v코스. Can you help me? — Of course!",
+      "notes": "어브콜스 → 어",
+      "added": "2026-12-06",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "here-you-go",
+      "english": "Here you go.",
+      "korean": "여기 있어요 (건넬 때)",
+      "notes": "히어류 고. 물건을 건넬 때",
+      "added": "2026-12-06",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "why-not",
+      "english": "Why not?",
+      "korean": "왜 안 되겠어? / 좋아!",
+      "example": "Want to come? — Why not?",
+      "notes": "와이 낫",
+      "added": "2026-12-06",
+      "level": 2,
+      "tags": [
+        "질문"
+      ]
+    },
+    {
+      "id": "thats-too-bad",
+      "english": "That's too bad.",
+      "korean": "그거 안됐다 / 아쉽네.",
+      "notes": "댓츠 투 배(드). 안 좋은 소식에 공감",
+      "added": "2026-12-06",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "nice-to-meet-you",
+      "english": "Nice to meet you.",
+      "korean": "만나서 반가워요.",
+      "notes": "나이스 투 미츄. meet you → 미츄",
+      "added": "2026-12-06",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "watch-out",
+      "english": "Watch out!",
+      "korean": "조심해!",
+      "notes": "워치 아웃. ch=ㅊ, 위험할 때",
+      "added": "2026-12-06",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "push",
+      "english": "Push",
+      "korean": "푸시 (내 코드 올리기)",
+      "example": "푸쉬). 푸쉬. Push to origin. sh=쉬, u=짧은 우(규칙 7",
+      "added": "2026-12-06",
+      "level": 2,
+      "tags": [
+        "GitHub"
+      ]
+    },
+    {
+      "id": "repository-repo",
+      "english": "Repository (repo)",
+      "korean": "저장소.",
+      "example": "(리포). 리파지토리, 줄여서 리포. Create repository",
+      "added": "2026-12-06",
+      "level": 2,
+      "tags": [
+        "GitHub"
+      ]
     }
   ]
 }
