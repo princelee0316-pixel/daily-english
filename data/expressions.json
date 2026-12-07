@@ -874,6 +874,117 @@
       "tags": [
         "GitHub"
       ]
+    },
+    {
+      "id": "im-beat",
+      "english": "I'm beat.",
+      "korean": "완전 지쳤어.",
+      "example": "끝 t 약하게. I'm beat. I need a break.",
+      "added": "2026-12-07",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "fingers-crossed",
+      "english": "Fingers crossed!",
+      "korean": "행운을 빌어!",
+      "example": "(트). Good luck!과 비슷",
+      "added": "2026-12-07",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "how-come",
+      "english": "How come?",
+      "korean": "어째서? / 왜?",
+      "example": "Why?보다 가볍게. I'm not going. — How come?",
+      "added": "2026-12-07",
+      "level": 2,
+      "tags": [
+        "질문"
+      ]
+    },
+    {
+      "id": "ill-be-right-back",
+      "english": "I'll be right back.",
+      "korean": "금방 올게.",
+      "example": "right back 사이 t 약하게",
+      "added": "2026-12-07",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "let-me-know",
+      "english": "Let me know.",
+      "korean": "알려 줘.",
+      "notes": "let me 연결(렛미). Let me know if you're free",
+      "added": "2026-12-07",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "it-depends",
+      "english": "It depends.",
+      "korean": "상황에 따라 달라.",
+      "example": "Pizza or chicken? — It depends.",
+      "added": "2026-12-07",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "count-me-in",
+      "english": "Count me in!",
+      "korean": "나도 끼워 줘!",
+      "notes": "count의 t 거의 안 들림",
+      "added": "2026-12-07",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "do-you-have-a-minute",
+      "english": "Do you have a minute?",
+      "korean": "잠깐 시간 돼요?",
+      "notes": "have a → 해버 연결",
+      "added": "2026-12-07",
+      "level": 2,
+      "tags": [
+        "질문"
+      ]
+    },
+    {
+      "id": "bug",
+      "english": "Bug",
+      "korean": "버그 (오류)",
+      "example": "Report a bug / Fix the bug. u=짧은 '어'",
+      "added": "2026-12-07",
+      "level": 2,
+      "tags": [
+        "개발"
+      ]
+    },
+    {
+      "id": "pending",
+      "english": "Pending",
+      "korean": "대기 중 / 보류.",
+      "example": "Pending review, Status: pending",
+      "added": "2026-12-07",
+      "level": 2,
+      "tags": [
+        "GitHub",
+        "UI"
+      ]
     }
   ]
 }
