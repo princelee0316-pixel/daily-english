@@ -985,6 +985,116 @@
         "GitHub",
         "UI"
       ]
+    },
+    {
+      "id": "good-morning",
+      "english": "Good morning!",
+      "korean": "좋은 아침!",
+      "notes": "아침에 만났을 때. Good morning! How are you?",
+      "added": "2026-12-08",
+      "level": 1,
+      "tags": [
+        "인사"
+      ]
+    },
+    {
+      "id": "im-sorry",
+      "english": "I'm sorry.",
+      "korean": "미안해 / 죄송합니다.",
+      "example": "I'm sorry I'm late.",
+      "added": "2026-12-08",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "congratulations",
+      "english": "Congratulations!",
+      "korean": "축하해!",
+      "example": "줄여서 Congrats!(컨그랫츠)",
+      "added": "2026-12-08",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "how-was-your-day",
+      "english": "How was your day?",
+      "korean": "오늘 하루 어땠어?",
+      "notes": "was your 연결",
+      "added": "2026-12-08",
+      "level": 2,
+      "tags": [
+        "질문"
+      ]
+    },
+    {
+      "id": "im-sleepy",
+      "english": "I'm sleepy.",
+      "korean": "졸려.",
+      "example": "It's late. I'm sleepy.",
+      "added": "2026-12-08",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "lets-go",
+      "english": "Let's go!",
+      "korean": "가자!",
+      "example": "Are you ready? — Let's go!",
+      "added": "2026-12-08",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "take-it-easy",
+      "english": "Take it easy.",
+      "korean": "편하게 해 / 무리하지 마.",
+      "notes": "take it 연결(테이킷)",
+      "added": "2026-12-08",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "are-you-free",
+      "english": "Are you free?",
+      "korean": "시간 돼? / 한가해?",
+      "notes": "Are you 연결. Are you free tonight?",
+      "added": "2026-12-08",
+      "level": 2,
+      "tags": [
+        "질문"
+      ]
+    },
+    {
+      "id": "clone",
+      "english": "Clone",
+      "korean": "클론 (저장소를 내 컴퓨터로 복사해 오기)",
+      "example": "Clone or download / git clone. oa=오우(규칙 12)",
+      "added": "2026-12-08",
+      "level": 2,
+      "tags": [
+        "GitHub"
+      ]
+    },
+    {
+      "id": "local",
+      "english": "Local",
+      "korean": "로컬 (내 컴퓨터 쪽)",
+      "example": "Local changes / Run locally",
+      "added": "2026-12-08",
+      "level": 2,
+      "tags": [
+        "개발"
+      ]
     }
   ]
 }
