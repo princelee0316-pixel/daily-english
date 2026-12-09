@@ -1095,6 +1095,117 @@
       "tags": [
         "개발"
       ]
+    },
+    {
+      "id": "thank-you-so-much",
+      "english": "Thank you so much!",
+      "korean": "정말 고마워요!",
+      "notes": "th는 혀끝을 이 사이에(규칙 10). Thanks a lot!도 같은 뜻",
+      "added": "2026-12-09",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "youre-welcome",
+      "english": "You're welcome.",
+      "korean": "천만에요 / 별말씀을요.",
+      "example": "Thank you!에 대한 기본 대답. 편하게는 No problem.",
+      "added": "2026-12-09",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "me-neither",
+      "english": "Me neither.",
+      "korean": "나도 안 그래 / 나도 아니야.",
+      "example": "I don't like coffee. — Me neither. (긍정엔 Me too.",
+      "notes": "또는 미 나이덜). 부정문에 맞장구",
+      "added": "2026-12-09",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "good-night",
+      "english": "Good night.",
+      "korean": "잘 자 / 좋은 밤 보내.",
+      "example": "good의 d는 거의 안 들리게 붙여서. Good night, see you tomorrow!",
+      "added": "2026-12-09",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "whats-wrong",
+      "english": "What's wrong?",
+      "korean": "무슨 일 있어? / 왜 그래?",
+      "example": "(우)뤙?. w-r: 입술을 '우' 하고 시작. You look sad. What's wrong?",
+      "added": "2026-12-09",
+      "level": 1,
+      "tags": [
+        "질문"
+      ]
+    },
+    {
+      "id": "im-hungry",
+      "english": "I'm hungry.",
+      "korean": "배고파.",
+      "example": "starving(배고파 죽겠어)보다 약한 기본형. I'm hungry. Let's eat!",
+      "added": "2026-12-09",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "im-home",
+      "english": "I'm home!",
+      "korean": "나 집에 왔어! / 다녀왔습니다!",
+      "notes": "home은 '홈'이 아니라 '호움'. 집에 들어올 때 하는 말",
+      "added": "2026-12-09",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "wait-a-minute",
+      "english": "Wait a minute.",
+      "korean": "잠깐만 / 잠시만요.",
+      "notes": "wait a 연결 + t가 ㄹ처럼(웨이러). Wait a minute, I'm coming!",
+      "added": "2026-12-09",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "fork",
+      "english": "Fork",
+      "korean": "포크 (남의 저장소를 내 계정으로 복사)",
+      "notes": "오른쪽 위 Fork 버튼. f는 윗니로 아랫입술 살짝 물고. clone은 내 컴퓨터로, fork는 내 GitHub 계정으로",
+      "added": "2026-12-09",
+      "level": 2,
+      "tags": [
+        "GitHub"
+      ]
+    },
+    {
+      "id": "draft",
+      "english": "Draft",
+      "korean": "초안 (아직 완성 전)",
+      "example": "Draft pull request = 아직 리뷰 받을 준비 전인 PR / Save as draft = 임시저장",
+      "added": "2026-12-09",
+      "level": 2,
+      "tags": [
+        "GitHub"
+      ]
     }
   ]
 }
