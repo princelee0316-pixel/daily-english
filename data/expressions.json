@@ -1206,6 +1206,119 @@
       "tags": [
         "GitHub"
       ]
+    },
+    {
+      "id": "good-job",
+      "english": "Good job!",
+      "korean": "잘했어! / 수고했어!",
+      "example": "b는 입술 닫고 끝내기(자-ㅂ). You finished it? Good job!",
+      "added": "2026-12-10",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "im-bored",
+      "english": "I'm bored.",
+      "korean": "심심해 / 지루해.",
+      "example": "끝 d 살짝. bored(지루한 상태) ≠ boring(지루하게 만드는). It's raining. I'm bored.",
+      "added": "2026-12-10",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "im-so-excited",
+      "english": "I'm so excited!",
+      "korean": "너무 신나! / 기대돼!",
+      "example": "excited의 t가 ㄹ처럼(익싸이릿). I'm going to Japan tomorrow. I'm so excited!",
+      "added": "2026-12-10",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "what-happened",
+      "english": "What happened?",
+      "korean": "무슨 일이야? / 어떻게 된 거야?",
+      "notes": "(빠르게 와래쁜드). What happened의 t가 ㄹ처럼 붙어 와래쁜드. 끝 ed는 '드' 약하게",
+      "added": "2026-12-10",
+      "level": 2,
+      "tags": [
+        "질문"
+      ]
+    },
+    {
+      "id": "are-you-okay",
+      "english": "Are you okay?",
+      "korean": "괜찮아?",
+      "notes": "Are you 연결(아유). 강세는 뒤 케이. 대답: I'm okay. / I'm fine",
+      "added": "2026-12-10",
+      "level": 2,
+      "tags": [
+        "질문"
+      ]
+    },
+    {
+      "id": "be-careful",
+      "english": "Be careful.",
+      "korean": "조심해.",
+      "example": "careful 강세 앞 케. Watch out!(긴급) 보다 부드러운 주의. It's hot. Be careful.",
+      "added": "2026-12-10",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "im-busy-right-now",
+      "english": "I'm busy right now.",
+      "korean": "지금 바빠.",
+      "example": "busy는 '비지'(u가 '이' 소리). right now의 t 끊기만. Can you talk? — Sorry, I'm busy right now.",
+      "added": "2026-12-10",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "cheers",
+      "english": "Cheers!",
+      "korean": "건배! / 고마워(영국식)",
+      "notes": "ch=ㅊ(규칙 8). 술자리 건배 + 가벼운 고마움 표현",
+      "added": "2026-12-10",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "conflict",
+      "english": "Conflict",
+      "korean": "충돌 (같은 곳을 서로 다르게 고친 상태)",
+      "notes": "This branch has conflicts / Resolve conflicts 버튼. 명사일 때 강세 앞 칸",
+      "added": "2026-12-10",
+      "level": 2,
+      "tags": [
+        "실무",
+        "GitHub"
+      ]
+    },
+    {
+      "id": "discard",
+      "english": "Discard",
+      "korean": "버리다 / 취소하다 (변경 사항 폐기)",
+      "notes": "Discard changes = 고친 내용 버리기 (되돌릴 수 없음 주의!). 강세 뒤 카",
+      "added": "2026-12-10",
+      "level": 2,
+      "tags": [
+        "실무",
+        "GitHub",
+        "개발 UI"
+      ]
     }
   ]
 }
