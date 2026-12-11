@@ -1319,6 +1319,119 @@
         "GitHub",
         "개발 UI"
       ]
+    },
+    {
+      "id": "im-a-little-nervous",
+      "english": "I'm a little nervous.",
+      "korean": "좀 긴장돼 / 떨려.",
+      "notes": "I'm a 연결(아이머) + little의 t가 ㄹ처럼(리를). I have a meeting today. I'm a little nervous",
+      "added": "2026-12-11",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "no-way",
+      "english": "No way!",
+      "korean": "말도 안 돼! / 절대 안 돼!",
+      "example": "no는 '노'가 아니라 '노우'. 놀랐을 때도, 거절할 때도 씀. I won the lottery! — No way!",
+      "added": "2026-12-11",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "can-you-help-me",
+      "english": "Can you help me?",
+      "korean": "좀 도와줄래요?",
+      "notes": "(ㅍ)미?. Can you 연결(캐뉴). help의 p는 입만 닫고 거의 안 터뜨림. This box is heavy. Can you help me?",
+      "added": "2026-12-11",
+      "level": 2,
+      "tags": [
+        "질문"
+      ]
+    },
+    {
+      "id": "im-cold",
+      "english": "I'm cold.",
+      "korean": "추워.",
+      "example": "(드). cold는 '콜드'가 아니라 '코울드', 끝 d는 살짝. 더 추우면 I'm freezing. Can you close the window? I'm cold.",
+      "added": "2026-12-11",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "have-a-nice-weekend",
+      "english": "Have a nice weekend!",
+      "korean": "주말 잘 보내!",
+      "notes": "have a 연결(해버), v는 윗니로 아랫입술 살짝. 금요일 인사 단골. See you Monday. Have a nice weekend!",
+      "added": "2026-12-11",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "good-luck",
+      "english": "Good luck!",
+      "korean": "행운을 빌어! / 잘해!",
+      "example": "good의 d는 혀만 대고 소리 안 냄(귿럭). Fingers crossed!와 비슷. I have a test tomorrow. — Good luck!",
+      "added": "2026-12-11",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "i-agree",
+      "english": "I agree.",
+      "korean": "동의해 / 나도 그렇게 생각해.",
+      "example": "I agree with you.(아이 어그뤼 위듀) This place is great. — I agree!",
+      "notes": "강세는 뒤 '그뤼'. 더 길게:",
+      "added": "2026-12-11",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "let-me-think",
+      "english": "Let me think.",
+      "korean": "생각 좀 해볼게.",
+      "example": "let의 t는 끊기만(렛미). th는 혀끝을 이 사이에(규칙 10). Let me think about it.(렛미 띵커바우릿) Pizza or pasta? Hmm, let me think.",
+      "added": "2026-12-11",
+      "level": 1,
+      "tags": [
+        "일상"
+      ]
+    },
+    {
+      "id": "revert",
+      "english": "Revert",
+      "korean": "되돌리다 (예전 상태로 원상복구)",
+      "notes": "머지된 PR 아래 Revert 버튼 = 그 변경을 되돌리는 새 PR 생성. v는 윗니로 아랫입술. 강세 뒤 '버' Revert this commit",
+      "added": "2026-12-11",
+      "level": 2,
+      "tags": [
+        "실무",
+        "GitHub"
+      ]
+    },
+    {
+      "id": "comment",
+      "english": "Comment",
+      "korean": "댓글 / 의견 남기기.",
+      "notes": "Comment 버튼 / Leave a comment / Add a comment. 강세 앞 '카' Leave a comment",
+      "added": "2026-12-11",
+      "level": 2,
+      "tags": [
+        "실무",
+        "GitHub"
+      ]
     }
   ]
 }
